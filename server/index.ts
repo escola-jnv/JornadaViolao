@@ -16,6 +16,14 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: false }));
 
+// Inject environment variables to frontend
+app.get("/api/config", (_req, res) => {
+  res.json({
+    VITE_SUPABASE_URL: process.env.SUPABASE_URL,
+    VITE_SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
+  });
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
